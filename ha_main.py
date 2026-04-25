@@ -174,13 +174,11 @@ def _render():
     condition = (weather.get("state") or "unknown").replace("_", " ")
     condition = (condition[0].upper() + condition[1:]) if condition else condition
     attrs     = weather.get("attrs") or {}
-    forecast  = attrs.get("forecast", [])
+    w_temp    = _round(attrs.get("temperature"))
+    w_hum     = _round(attrs.get("humidity"))
 
     _text(condition, 10, 130, _BLACK, scale=2)
-    if forecast:
-        hi = _round(forecast[0].get("temperature"))
-        lo = _round(forecast[0].get("templow", forecast[0].get("temperature")))
-        _text(f"{hi}° / {lo}°", WIDTH - 140, 130, _GREY, scale=2)
+    _text(f"{w_temp}°  {w_hum}%", WIDTH - 160, 130, _GREY, scale=2)
 
     _hline(178)
 
@@ -192,7 +190,7 @@ def _render():
             _text(ev["time_str"],              10,  y, _YELLOW, scale=2)
             _text(_trunc(ev["summary"], 34),  110,  y, _BLACK,  scale=2)
     else:
-        _text("No events in the next 24h", 10, 204, _GREY, scale=1)
+        _text("No events in the next 24h", 10, 204, _GREY, scale=2)
 
     _hline(HEIGHT - 30)
 
